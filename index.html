@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -10,7 +10,7 @@ body{font-family:Arial,sans-serif;background:#07031a;color:white;margin:0;overfl
 #stars{position:fixed;inset:0;z-index:-1}
 nav{position:fixed;top:0;width:100%;background:rgba(10,5,35,.85);padding:15px;display:flex;justify-content:space-between;z-index:10}
 nav b{color:#00e5ff;font-size:20px}
-nav a{color:white;text-decoration:none;margin-left:14px;font-size:14px}
+nav a{color:white;text-decoration:none;margin-left:12px;font-size:14px}
 header{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:90px 20px 40px}
 .avatar{width:130px;height:130px;border-radius:50%;background:linear-gradient(135deg,#7c4dff,#00e5ff,#ff4081);display:flex;align-items:center;justify-content:center;font-size:58px;font-weight:bold;box-shadow:0 0 45px #7c4dff;animation:float 3s ease-in-out infinite}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
@@ -31,20 +31,24 @@ h2{font-size:34px;color:#b388ff}
 .board{display:grid;grid-template-columns:repeat(3,78px);gap:9px;justify-content:center;margin:18px}
 .cell{width:78px;height:78px;font-size:36px;font-weight:bold;background:rgba(124,77,255,.25);color:white;border:2px solid #7c4dff;border-radius:15px}
 input,textarea{width:100%;padding:14px;margin:8px 0;border-radius:13px;border:1px solid #7c4dff;background:#120826;color:white;font-size:16px}
+#pycode{font-family:monospace;text-align:left;min-height:150px}
+#pyout{background:black;color:#00ff88;font-family:monospace;text-align:left;padding:15px;border-radius:13px;min-height:70px;white-space:pre-wrap}
 footer{text-align:center;color:#999;padding:30px}
+footer a{color:#00e5ff}
 @media(max-width:520px){h1{font-size:40px}.grid{grid-template-columns:1fr}}
 </style>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
 </head>
 <body>
 <canvas id="stars"></canvas>
-<nav><b>YASIR.</b><div><a href="#about">About</a><a href="#projects">Projects</a><a href="#game">Game</a><a href="#contact">Contact</a></div></nav>
+<nav><b>YASIR.</b><div><a href="#about">About</a><a href="#python">Python</a><a href="#game">Game</a><a href="#contact">Contact</a></div></nav>
 <header>
 <div class="avatar">Y</div>
 <p style="color:#b388ff;letter-spacing:3px">ASSALAM O ALAIKUM, MAIN HOON</p>
 <h1>Yasir Khosa</h1>
 <div id="typing">Python Learner</div>
 <p style="color:#cfc4ff;max-width:500px">Main code seekh raha hoon aur roz kuch naya bana raha hoon. Ye website bhi main ne khud banai hai.</p>
-<div><a href="#projects"><button class="btn">Mera Kaam Dekho</button></a><a href="#contact"><button class="btn">Baat Karo</button></a></div>
+<div><a href="#python"><button class="btn">Python Chalao</button></a><a href="#game"><button class="btn">Game Khelo</button></a></div>
 </header>
 <section id="about">
 <h2>About Me</h2>
@@ -64,25 +68,41 @@ footer{text-align:center;color:#999;padding:30px}
 <p class="skill">GitHub</p><div class="bar"><div class="fill" style="width:60%"></div></div>
 </div>
 </section>
+<section id="python">
+<h2>🐍 Python Chalao</h2>
+<div class="card">
+<p>Neeche Python code likho, phir Run dabao</p>
+<textarea id="pycode">print("Assalam o Alaikum!")
+print("Main Yasir Khosa hoon")
+for i in range(1,6):
+    print(i, "x 5 =", i*5)</textarea>
+<button class="btn" onclick="runPy()">▶ Run Karo</button>
+<p id="pystatus" style="color:#b388ff">Python tayyar ho raha hai, thoda ruko...</p>
+<div id="pyout">Jawab yahan aayega</div>
+</div>
+</section>
 <section id="projects">
 <h2>My Projects</h2>
 <div class="grid">
 <div class="proj"><h3>🐍 hello.py</h3><p>Mera pehla Python program</p></div>
 <div class="proj"><h3>🌐 Ye Website</h3><p>GitHub par live portfolio</p></div>
-<div class="proj"><h3>🎮 Tic Tac Toe</h3><p>Neeche khelo, jeet kar dikhao</p></div>
+<div class="proj"><h3>🎮 Tic Tac Toe</h3><p>Computer ke khilaf khelo</p></div>
 <div class="proj"><h3>🧮 Calculator</h3><p>Hisaab wala program</p></div>
 </div>
 <div class="card"><h2>Calculator</h2><input id="calc" placeholder="Misal likho: 25*4+10"><button class="btn" onclick="calcAns()">Jawab Nikalo</button><p id="ans" style="font-size:22px;color:#00e5ff"></p></div>
 </section>
 <section id="game">
 <h2>Tic Tac Toe</h2>
-<div class="card"><p id="turn" style="font-size:20px;color:#00e5ff">X ki bari hai</p><div class="board" id="board"></div><button class="btn" onclick="resetGame()">Dobara Khelo</button></div>
+<div class="card"><p id="turn" style="font-size:20px;color:#00e5ff">Tumhari bari hai, X lagao</p><div class="board" id="board"></div><button class="btn" onclick="resetGame()">Dobara Khelo</button></div>
 </section>
 <section id="contact">
 <h2>Contact</h2>
-<div class="card"><input id="name" placeholder="Tumhara naam"><textarea id="msg" rows="4" placeholder="Apna message likho"></textarea><button class="btn" onclick="sendMsg()">Message Bhejo</button><p id="sent"></p></div>
+<div class="card">
+<p style="font-size:18px">📧 Meri Gmail:<br><a href="mailto:yasirkhosa65@gmail.com" style="color:#00e5ff">yasirkhosa65@gmail.com</a></p>
+<input id="name" placeholder="Tumhara naam"><textarea id="msg" rows="4" placeholder="Apna message likho"></textarea><button class="btn" onclick="sendMsg()">Message Bhejo</button><p id="sent"></p>
+</div>
 </section>
-<footer>© 2026 Yasir Khosa<br>Banai gayi hai mehnat aur code se</footer>
+<footer>© 2026 Yasir Khosa<br>📧 <a href="mailto:yasirkhosa65@gmail.com">yasirkhosa65@gmail.com</a><br>Banai gayi hai mehnat aur code se</footer>
 <script>
 var c=document.getElementById('stars'),x=c.getContext('2d');
 function size(){c.width=innerWidth;c.height=innerHeight}size();addEventListener('resize',size);
@@ -91,10 +111,18 @@ setInterval(function(){x.clearRect(0,0,c.width,c.height);x.fillStyle='white';for
 var words=['Python Learner','Web Developer','Game Maker','Future Programmer'],wi=0;
 setInterval(function(){wi=(wi+1)%words.length;document.getElementById('typing').innerText=words[wi]},2000);
 function calcAns(){try{document.getElementById('ans').innerText='Jawab: '+eval(document.getElementById('calc').value)}catch(e){document.getElementById('ans').innerText='Sahi hisaab likho'}}
-var board=document.getElementById('board'),turn='X',cells=[],over=false;
+var pyodide=null;
+async function loadPy(){try{pyodide=await loadPyodide();document.getElementById('pystatus').innerText='Python tayyar hai! Run dabao'}catch(e){document.getElementById('pystatus').innerText='Python load nahi hua, internet check karo'}}
+loadPy();
+async function runPy(){var out=document.getElementById('pyout');if(!pyodide){out.innerText='Thoda ruko, Python abhi tayyar ho raha hai...';return}out.innerText='Chal raha hai...';try{pyodide.setStdout({batched:function(s){out.innerText+=s+'\n'}});out.innerText='';await pyodide.runPythonAsync(document.getElementById('pycode').value);if(!out.innerText)out.innerText='Program chal gaya, lekin print kuch nahi hua'}catch(e){out.innerText='Galti hai:\n'+e.message}}
+var board=document.getElementById('board'),cells=[],over=false;
 var wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-for(var i=0;i<9;i++){(function(){var b=document.createElement('button');b.className='cell';b.onclick=function(){if(b.innerText||over)return;b.innerText=turn;for(var k=0;k<wins.length;k++){var w=wins[k];if(cells[w[0]].innerText==turn&&cells[w[1]].innerText==turn&&cells[w[2]].innerText==turn){document.getElementById('turn').innerText='🎉 '+turn+' jeet gaya!';over=true;return}}var full=true;for(var j=0;j<9;j++){if(!cells[j].innerText)full=false}if(full){document.getElementById('turn').innerText='Barabar ho gaya!';over=true;return}turn=turn=='X'?'O':'X';document.getElementById('turn').innerText=turn+' ki bari hai'};board.appendChild(b);cells.push(b)})()}
-function resetGame(){for(var i=0;i<9;i++)cells[i].innerText='';turn='X';over=false;document.getElementById('turn').innerText='X ki bari hai'}
+function winner(p){for(var k=0;k<wins.length;k++){var w=wins[k];if(cells[w[0]].innerText==p&&cells[w[1]].innerText==p&&cells[w[2]].innerText==p)return true}return false}
+function full(){for(var j=0;j<9;j++){if(!cells[j].innerText)return false}return true}
+function bestMove(p){for(var k=0;k<wins.length;k++){var w=wins[k],vals=[cells[w[0]].innerText,cells[w[1]].innerText,cells[w[2]].innerText];if(vals.filter(function(v){return v==p}).length==2&&vals.indexOf('')>=0)return w[vals.indexOf('')]}return -1}
+function computer(){if(over)return;var m=bestMove('O');if(m<0)m=bestMove('X');if(m<0&&!cells[4].innerText)m=4;if(m<0){var empty=[];for(var j=0;j<9;j++){if(!cells[j].innerText)empty.push(j)}m=empty[Math.floor(Math.random()*empty.length)]}cells[m].innerText='O';cells[m].style.color='#ff80ab';if(winner('O')){document.getElementById('turn').innerText='🤖 Computer jeet gaya! Dobara try karo';over=true;return}if(full()){document.getElementById('turn').innerText='Barabar ho gaya!';over=true;return}document.getElementById('turn').innerText='Tumhari bari hai, X lagao'}
+for(var i=0;i<9;i++){(function(){var b=document.createElement('button');b.className='cell';b.onclick=function(){if(b.innerText||over)return;b.innerText='X';b.style.color='#00e5ff';if(winner('X')){document.getElementById('turn').innerText='🎉 Tum jeet gaye! Computer ko hara diya!';over=true;return}if(full()){document.getElementById('turn').innerText='Barabar ho gaya!';over=true;return}document.getElementById('turn').innerText='Computer soch raha hai...';setTimeout(computer,500)};board.appendChild(b);cells.push(b)})()}
+function resetGame(){for(var i=0;i<9;i++){cells[i].innerText='';cells[i].style.color='white'}over=false;document.getElementById('turn').innerText='Tumhari bari hai, X lagao'}
 function sendMsg(){var n=document.getElementById('name').value;document.getElementById('sent').innerText=n?('Shukriya '+n+'! Tumhara message mil gaya.'):'Pehle apna naam likho'}
 </script>
 </body>
