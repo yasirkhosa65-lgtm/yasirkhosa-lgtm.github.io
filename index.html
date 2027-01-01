@@ -1,129 +1,326 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yasir Khosa | Developer</title>
+<title>Yasir Khosa | Student Developer</title>
+<meta name="description" content="Portfolio of Yasir Khosa: Python runner, calculator and Snake game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;scroll-behavior:smooth}
-body{font-family:Arial,sans-serif;background:#07031a;color:white;margin:0;overflow-x:hidden}
-#stars{position:fixed;inset:0;z-index:-1}
-nav{position:fixed;top:0;width:100%;background:rgba(10,5,35,.85);padding:15px;display:flex;justify-content:space-between;z-index:10}
-nav b{color:#00e5ff;font-size:20px}
-nav a{color:white;text-decoration:none;margin-left:12px;font-size:14px}
-header{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:90px 20px 40px}
-.avatar{width:130px;height:130px;border-radius:50%;background:linear-gradient(135deg,#7c4dff,#00e5ff,#ff4081);display:flex;align-items:center;justify-content:center;font-size:58px;font-weight:bold;box-shadow:0 0 45px #7c4dff;animation:float 3s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
-h1{font-size:52px;margin:20px 0 5px;background:linear-gradient(90deg,#b388ff,#00e5ff,#ff80ab);-webkit-background-clip:text;color:transparent}
-#typing{color:#00e5ff;font-size:22px;min-height:30px}
-.btn{background:linear-gradient(90deg,#7c4dff,#00b0ff);color:white;border:0;padding:14px 30px;border-radius:30px;font-size:16px;margin:8px;cursor:pointer}
-section{padding:35px 18px;max-width:760px;margin:auto;text-align:center}
-h2{font-size:34px;color:#b388ff}
-.card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:22px;padding:25px;margin:18px 0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.proj{background:linear-gradient(160deg,rgba(124,77,255,.35),rgba(0,229,255,.12));padding:22px 12px;border-radius:18px}
-.proj h3{color:#00e5ff}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.num{font-size:34px;font-weight:bold;color:#00e5ff}
-.skill{text-align:left;margin:16px 0 6px}
-.bar{background:#24164d;border-radius:20px;height:15px;overflow:hidden}
-.fill{height:100%;background:linear-gradient(90deg,#7c4dff,#00e5ff,#ff4081)}
-.board{display:grid;grid-template-columns:repeat(3,78px);gap:9px;justify-content:center;margin:18px}
-.cell{width:78px;height:78px;font-size:36px;font-weight:bold;background:rgba(124,77,255,.25);color:white;border:2px solid #7c4dff;border-radius:15px}
-input,textarea{width:100%;padding:14px;margin:8px 0;border-radius:13px;border:1px solid #7c4dff;background:#120826;color:white;font-size:16px}
-#pycode{font-family:monospace;text-align:left;min-height:150px}
-#pyout{background:black;color:#00ff88;font-family:monospace;text-align:left;padding:15px;border-radius:13px;min-height:70px;white-space:pre-wrap}
-footer{text-align:center;color:#999;padding:30px}
-footer a{color:#00e5ff}
-@media(max-width:520px){h1{font-size:40px}.grid{grid-template-columns:1fr}}
+:root{--bg:#070a16;--glass:rgba(255,255,255,.05);--line:rgba(255,255,255,.1);--txt:#eef1ff;--mut:#98a2c9;--a:#8b5cf6;--b:#22d3ee;--c:#f472b6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Space Grotesk',system-ui,sans-serif;background:var(--bg);color:var(--txt);line-height:1.65;overflow-x:hidden}
+.blob{position:fixed;border-radius:50%;filter:blur(90px);opacity:.35;z-index:-1;animation:fl 14s ease-in-out infinite alternate}
+.b1{width:420px;height:420px;background:var(--a);top:-100px;left:-100px}
+.b2{width:380px;height:380px;background:var(--b);bottom:-120px;right:-80px;animation-delay:-5s}
+.b3{width:300px;height:300px;background:var(--c);top:45%;left:55%;opacity:.18;animation-delay:-9s}
+@keyframes fl{to{transform:translate(60px,50px) scale(1.15)}}
+.grad{background:linear-gradient(90deg,var(--a),var(--b),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{position:fixed;top:12px;left:50%;transform:translateX(-50%);width:min(94%,960px);z-index:20;display:flex;justify-content:space-between;align-items:center;padding:12px 22px;background:rgba(10,14,30,.7);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px}
+nav b{font-size:1.25rem}
+.links{display:flex;gap:22px}
+.links a{color:var(--mut);text-decoration:none;font-size:.95rem;transition:.2s}
+.links a:hover{color:#fff}
+#mb{display:none;background:none;border:0;color:#fff;font-size:1.5rem;cursor:pointer}
+section{padding:90px 5%;max-width:1040px;margin:auto}
+.tag{display:inline-block;color:var(--b);font-size:.8rem;letter-spacing:3px;text-transform:uppercase;margin-bottom:8px}
+h2{font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:28px;line-height:1.2}
+.hero{min-height:100vh;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:120px}
+.hero h1{font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.08;margin:8px 0 14px}
+.role{font-size:1.3rem;color:var(--mut);min-height:2em}
+.role span{color:#fff;border-right:2px solid var(--b);padding-right:4px}
+.hero p{color:var(--mut);max-width:480px;margin:10px 0 28px}
+.btn{display:inline-block;padding:13px 28px;border-radius:999px;border:0;background:linear-gradient(90deg,var(--a),var(--b));color:#fff;font:600 1rem 'Space Grotesk',sans-serif;text-decoration:none;cursor:pointer;transition:.25s;box-shadow:0 8px 30px rgba(139,92,246,.35)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 36px rgba(34,211,238,.35)}
+.btn.o{background:none;border:1px solid var(--line);box-shadow:none;margin-left:10px}
+.win{background:rgba(8,11,25,.85);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5);animation:up 5s ease-in-out infinite alternate}
+@keyframes up{to{transform:translateY(-14px)}}
+.bar{display:flex;gap:7px;padding:12px 14px;background:rgba(255,255,255,.04);border-bottom:1px solid var(--line);align-items:center}
+.bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}
+.bar span{margin-left:10px;font:.78rem 'JetBrains Mono',monospace;color:var(--mut)}
+.win pre{padding:18px;font:.9rem/1.7 'JetBrains Mono',monospace;color:#cdd6ff;overflow:auto}
+.k{color:#c792ea}.s{color:#c3e88d}.f{color:#82aaff}.cm{color:#6b7394}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-bottom:34px}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:24px;backdrop-filter:blur(10px);transition:.3s}
+.glass:hover{transform:translateY(-6px);border-color:rgba(139,92,246,.6)}
+.stat b{display:block;font-size:2.2rem}
+.stat span{color:var(--mut);font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.glass h3{margin-bottom:6px}
+.glass p{color:var(--mut);font-size:.95rem}
+.ic{font-size:1.8rem;margin-bottom:8px}
+.sk{margin-bottom:18px}
+.sk div{display:flex;justify-content:space-between;margin-bottom:6px;font-size:.95rem}
+.sk u{display:block;height:8px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden;text-decoration:none}
+.sk u i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--a),var(--b));transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.show .sk u i{width:var(--w)}
+textarea{width:100%;height:210px;background:transparent;color:#c3e88d;border:0;padding:16px;font:.95rem/1.6 'JetBrains Mono',monospace;resize:vertical;outline:none}
+.outw{border-top:1px solid var(--line);padding:14px 16px;font:.9rem 'JetBrains Mono',monospace;white-space:pre-wrap;min-height:70px;color:#eef1ff;background:rgba(0,0,0,.3)}
+.runrow{padding:12px 16px;border-top:1px solid var(--line)}
+.calc{max-width:340px;margin:auto}
+#disp{width:100%;padding:18px;font:700 2rem 'Space Grotesk',sans-serif;text-align:right;background:rgba(0,0,0,.35);color:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;outline:none}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.keys button{padding:16px 0;font:500 1.2rem 'Space Grotesk',sans-serif;border-radius:14px;border:1px solid var(--line);background:var(--glass);color:#fff;cursor:pointer;transition:.15s}
+.keys button:hover{background:rgba(255,255,255,.12)}
+.keys button:active{transform:scale(.92)}
+.keys .op{background:rgba(139,92,246,.3)}
+.keys .eq{background:linear-gradient(90deg,var(--a),var(--b));grid-column:span 2}
+.game{text-align:center}
+.hud{display:flex;justify-content:center;gap:14px;margin-bottom:14px;flex-wrap:wrap}
+.hud span{padding:6px 18px;border-radius:999px;background:var(--glass);border:1px solid var(--line);color:var(--mut)}
+.hud b{color:#fff}
+canvas{background:#05081a;border:2px solid rgba(139,92,246,.6);border-radius:18px;max-width:100%;box-shadow:0 0 50px rgba(139,92,246,.25);touch-action:none}
+.pad{display:grid;grid-template-columns:repeat(3,62px);gap:8px;justify-content:center;margin:16px 0}
+.pad button{height:52px;border-radius:14px;border:1px solid var(--line);background:var(--glass);color:#fff;font-size:1.2rem;cursor:pointer}
+.contact{text-align:center}
+.contact .glass{padding:50px 24px;background:linear-gradient(135deg,rgba(139,92,246,.18),rgba(34,211,238,.12))}
+.contact p{color:var(--mut);margin-bottom:24px}
+footer{text-align:center;padding:30px;color:var(--mut);border-top:1px solid var(--line);font-size:.9rem}
+.rv{opacity:0;transform:translateY(34px);transition:.8s}
+.rv.show{opacity:1;transform:none}
+@media(max-width:800px){
+ .hero{grid-template-columns:1fr;padding-top:110px;min-height:auto}
+ #mb{display:block}
+ .links{display:none;position:absolute;top:62px;left:0;right:0;flex-direction:column;gap:0;background:rgba(10,14,30,.95);border:1px solid var(--line);border-radius:20px;padding:10px 20px}
+ .links.open{display:flex}
+ .links a{padding:12px 0}
+ .btn.o{margin:10px 0 0}
+}
 </style>
-<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
 </head>
 <body>
-<canvas id="stars"></canvas>
-<nav><b>YASIR.</b><div><a href="#about">About</a><a href="#python">Python</a><a href="#game">Game</a><a href="#contact">Contact</a></div></nav>
-<header>
-<div class="avatar">Y</div>
-<p style="color:#b388ff;letter-spacing:3px">ASSALAM O ALAIKUM, MAIN HOON</p>
-<h1>Yasir Khosa</h1>
-<div id="typing">Python Learner</div>
-<p style="color:#cfc4ff;max-width:500px">Main code seekh raha hoon aur roz kuch naya bana raha hoon. Ye website bhi main ne khud banai hai.</p>
-<div><a href="#python"><button class="btn">Python Chalao</button></a><a href="#game"><button class="btn">Game Khelo</button></a></div>
-</header>
-<section id="about">
-<h2>About Me</h2>
-<div class="card">
-<p>Mera naam <b>Yasir Khosa</b> hai. Main Python aur website banana seekh raha hoon. Mera khwab hai ke main ek professional developer banun aur apni apps banaun.</p>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+
+<nav>
+<b class="grad">Yasir.dev</b>
+<button id="mb" aria-label="Menu">☰</button>
+<div class="links" id="lk"><a href="#about">About</a><a href="#skills">Skills</a><a href="#python">Python</a><a href="#calc">Calculator</a><a href="#game">Game</a><a href="#contact">Contact</a></div>
+</nav>
+
+<section class="hero" id="home">
+<div>
+<span class="tag">Welcome to my portfolio</span>
+<h1>Hi, I'm <span class="grad">Yasir Khosa</span></h1>
+<div class="role">I am a <span id="typed"></span></div>
+<p>A passionate student who loves coding, solving problems and building useful projects. Try my live Python editor, calculator and game on this page.</p>
+<a class="btn" href="#python">Try Python Now</a><a class="btn o" href="#contact">Hire / Contact Me</a>
+</div>
+<div class="win">
+<div class="bar"><i></i><i></i><i></i><span>yasir.py</span></div>
+<pre><span class="cm"># My journey</span>
+<span class="k">class</span> <span class="f">Developer</span>:
+    name = <span class="s">"Yasir Khosa"</span>
+    role = <span class="s">"Student"</span>
+    skills = [<span class="s">"Python"</span>, <span class="s">"HTML"</span>,
+              <span class="s">"CSS"</span>, <span class="s">"JavaScript"</span>]
+
+    <span class="k">def</span> <span class="f">goal</span>(self):
+        <span class="k">return</span> <span class="s">"Become a pro developer"</span></pre>
+</div>
+</section>
+
+<section id="about" class="rv">
+<span class="tag">About</span>
+<h2>Who <span class="grad">I Am</span></h2>
 <div class="stats">
-<div><div class="num">3</div><p>Projects</p></div>
-<div><div class="num">4</div><p>Skills</p></div>
-<div><div class="num">100</div><p>% Mehnat</p></div>
+<div class="glass stat"><b class="grad" data-n="10">0</b><span>Projects &amp; Practice</span></div>
+<div class="glass stat"><b class="grad" data-n="4">0</b><span>Technologies</span></div>
+<div class="glass stat"><b class="grad" data-n="100">0</b><span>% Passion</span></div>
 </div>
-</div>
-<div class="card">
-<h2>My Skills</h2>
-<p class="skill">Python</p><div class="bar"><div class="fill" style="width:45%"></div></div>
-<p class="skill">HTML / CSS</p><div class="bar"><div class="fill" style="width:55%"></div></div>
-<p class="skill">JavaScript</p><div class="bar"><div class="fill" style="width:35%"></div></div>
-<p class="skill">GitHub</p><div class="bar"><div class="fill" style="width:60%"></div></div>
-</div>
-</section>
-<section id="python">
-<h2>🐍 Python Chalao</h2>
-<div class="card">
-<p>Neeche Python code likho, phir Run dabao</p>
-<textarea id="pycode">print("Assalam o Alaikum!")
-print("Main Yasir Khosa hoon")
-for i in range(1,6):
-    print(i, "x 5 =", i*5)</textarea>
-<button class="btn" onclick="runPy()">▶ Run Karo</button>
-<p id="pystatus" style="color:#b388ff">Python tayyar ho raha hai, thoda ruko...</p>
-<div id="pyout">Jawab yahan aayega</div>
-</div>
-</section>
-<section id="projects">
-<h2>My Projects</h2>
 <div class="grid">
-<div class="proj"><h3>🐍 hello.py</h3><p>Mera pehla Python program</p></div>
-<div class="proj"><h3>🌐 Ye Website</h3><p>GitHub par live portfolio</p></div>
-<div class="proj"><h3>🎮 Tic Tac Toe</h3><p>Computer ke khilaf khelo</p></div>
-<div class="proj"><h3>🧮 Calculator</h3><p>Hisaab wala program</p></div>
-</div>
-<div class="card"><h2>Calculator</h2><input id="calc" placeholder="Misal likho: 25*4+10"><button class="btn" onclick="calcAns()">Jawab Nikalo</button><p id="ans" style="font-size:22px;color:#00e5ff"></p></div>
-</section>
-<section id="game">
-<h2>Tic Tac Toe</h2>
-<div class="card"><p id="turn" style="font-size:20px;color:#00e5ff">Tumhari bari hai, X lagao</p><div class="board" id="board"></div><button class="btn" onclick="resetGame()">Dobara Khelo</button></div>
-</section>
-<section id="contact">
-<h2>Contact</h2>
-<div class="card">
-<p style="font-size:18px">📧 Meri Gmail:<br><a href="mailto:yasirkhosa65@gmail.com" style="color:#00e5ff">yasirkhosa65@gmail.com</a></p>
-<input id="name" placeholder="Tumhara naam"><textarea id="msg" rows="4" placeholder="Apna message likho"></textarea><button class="btn" onclick="sendMsg()">Message Bhejo</button><p id="sent"></p>
+<div class="glass"><div class="ic">🎓</div><h3>Student</h3><p>Learning every day and improving my skills in technology.</p></div>
+<div class="glass"><div class="ic">🐍</div><h3>Python Lover</h3><p>Writing programs, practicing logic and building small tools.</p></div>
+<div class="glass"><div class="ic">🌐</div><h3>Web Basics</h3><p>Creating clean and responsive websites with HTML, CSS and JS.</p></div>
+<div class="glass"><div class="ic">🚀</div><h3>Big Goal</h3><p>To become a professional software developer one day.</p></div>
 </div>
 </section>
-<footer>© 2026 Yasir Khosa<br>📧 <a href="mailto:yasirkhosa65@gmail.com">yasirkhosa65@gmail.com</a><br>Banai gayi hai mehnat aur code se</footer>
+
+<section id="skills" class="rv">
+<span class="tag">Skills</span>
+<h2>What I <span class="grad">Know</span></h2>
+<div class="glass">
+<div class="sk"><div><span>Python</span><span>75%</span></div><u><i style="--w:75%"></i></u></div>
+<div class="sk"><div><span>HTML &amp; CSS</span><span>80%</span></div><u><i style="--w:80%"></i></u></div>
+<div class="sk"><div><span>JavaScript</span><span>60%</span></div><u><i style="--w:60%"></i></u></div>
+<div class="sk" style="margin:0"><div><span>Problem Solving</span><span>70%</span></div><u><i style="--w:70%"></i></u></div>
+</div>
+</section>
+
+<section id="python" class="rv">
+<span class="tag">Playground</span>
+<h2>Python <span class="grad">Code Runner</span></h2>
+<div class="win" style="animation:none">
+<div class="bar"><i></i><i></i><i></i><span>main.py</span></div>
+<textarea id="code" spellcheck="false">name = "Yasir"
+for i in range(1, 6):
+    print(f"{name} x {i} = {len(name) * i}")
+
+print("Sum of 1 to 100 =", sum(range(1, 101)))</textarea>
+<div class="runrow"><button class="btn" id="run">▶ Run Code</button></div>
+<div class="outw" id="out">Press Run. First time loading Python takes a few seconds.</div>
+</div>
+<p style="color:var(--mut);font-size:.85rem;margin-top:10px">Note: input() is not supported here. Use print() for output.</p>
+</section>
+
+<section id="calc" class="rv">
+<span class="tag">Tool</span>
+<h2 style="text-align:center"><span class="grad">Smart</span> Calculator</h2>
+<div class="calc glass"><input id="disp" readonly value="0"><div class="keys" id="keys"></div></div>
+</section>
+
+<section id="game" class="game rv">
+<span class="tag">Fun Zone</span>
+<h2>Snake <span class="grad">Game</span></h2>
+<div class="hud"><span>Score: <b id="score">0</b></span><span>Best: <b id="best">0</b></span></div>
+<canvas id="cv" width="340" height="340"></canvas>
+<div class="pad"><span></span><button data-d="U">▲</button><span></span><button data-d="L">◀</button><button data-d="D">▼</button><button data-d="R">▶</button></div>
+<button class="btn" id="start">Start / Restart</button>
+<p style="color:var(--mut);font-size:.85rem;margin-top:10px">Arrow keys or buttons to move. Eat the red food!</p>
+</section>
+
+<section id="contact" class="contact rv">
+<span class="tag">Contact</span>
+<h2>Let's <span class="grad">Connect</span></h2>
+<div class="glass">
+<p>Have a project, question or idea? Send me an email and I will reply soon.</p>
+<a class="btn" href="mailto:yasirkhosa65@gmail.com">✉ yasirkhosa65@gmail.com</a>
+</div>
+</section>
+
+<footer>© 2027 <span class="grad">Yasir Khosa</span>. Made with ❤ and code.</footer>
+
 <script>
-var c=document.getElementById('stars'),x=c.getContext('2d');
-function size(){c.width=innerWidth;c.height=innerHeight}size();addEventListener('resize',size);
-var stars=[];for(var i=0;i<140;i++){stars.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2,s:Math.random()*.6+.2})}
-setInterval(function(){x.clearRect(0,0,c.width,c.height);x.fillStyle='white';for(var i=0;i<stars.length;i++){var s=stars[i];x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill();s.y+=s.s;if(s.y>c.height)s.y=0}},40);
-var words=['Python Learner','Web Developer','Game Maker','Future Programmer'],wi=0;
-setInterval(function(){wi=(wi+1)%words.length;document.getElementById('typing').innerText=words[wi]},2000);
-function calcAns(){try{document.getElementById('ans').innerText='Jawab: '+eval(document.getElementById('calc').value)}catch(e){document.getElementById('ans').innerText='Sahi hisaab likho'}}
-var pyodide=null;
-async function loadPy(){try{pyodide=await loadPyodide();document.getElementById('pystatus').innerText='Python tayyar hai! Run dabao'}catch(e){document.getElementById('pystatus').innerText='Python load nahi hua, internet check karo'}}
-loadPy();
-async function runPy(){var out=document.getElementById('pyout');if(!pyodide){out.innerText='Thoda ruko, Python abhi tayyar ho raha hai...';return}out.innerText='Chal raha hai...';try{pyodide.setStdout({batched:function(s){out.innerText+=s+'\n'}});out.innerText='';await pyodide.runPythonAsync(document.getElementById('pycode').value);if(!out.innerText)out.innerText='Program chal gaya, lekin print kuch nahi hua'}catch(e){out.innerText='Galti hai:\n'+e.message}}
-var board=document.getElementById('board'),cells=[],over=false;
-var wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-function winner(p){for(var k=0;k<wins.length;k++){var w=wins[k];if(cells[w[0]].innerText==p&&cells[w[1]].innerText==p&&cells[w[2]].innerText==p)return true}return false}
-function full(){for(var j=0;j<9;j++){if(!cells[j].innerText)return false}return true}
-function bestMove(p){for(var k=0;k<wins.length;k++){var w=wins[k],vals=[cells[w[0]].innerText,cells[w[1]].innerText,cells[w[2]].innerText];if(vals.filter(function(v){return v==p}).length==2&&vals.indexOf('')>=0)return w[vals.indexOf('')]}return -1}
-function computer(){if(over)return;var m=bestMove('O');if(m<0)m=bestMove('X');if(m<0&&!cells[4].innerText)m=4;if(m<0){var empty=[];for(var j=0;j<9;j++){if(!cells[j].innerText)empty.push(j)}m=empty[Math.floor(Math.random()*empty.length)]}cells[m].innerText='O';cells[m].style.color='#ff80ab';if(winner('O')){document.getElementById('turn').innerText='🤖 Computer jeet gaya! Dobara try karo';over=true;return}if(full()){document.getElementById('turn').innerText='Barabar ho gaya!';over=true;return}document.getElementById('turn').innerText='Tumhari bari hai, X lagao'}
-for(var i=0;i<9;i++){(function(){var b=document.createElement('button');b.className='cell';b.onclick=function(){if(b.innerText||over)return;b.innerText='X';b.style.color='#00e5ff';if(winner('X')){document.getElementById('turn').innerText='🎉 Tum jeet gaye! Computer ko hara diya!';over=true;return}if(full()){document.getElementById('turn').innerText='Barabar ho gaya!';over=true;return}document.getElementById('turn').innerText='Computer soch raha hai...';setTimeout(computer,500)};board.appendChild(b);cells.push(b)})()}
-function resetGame(){for(var i=0;i<9;i++){cells[i].innerText='';cells[i].style.color='white'}over=false;document.getElementById('turn').innerText='Tumhari bari hai, X lagao'}
-function sendMsg(){var n=document.getElementById('name').value;document.getElementById('sent').innerText=n?('Shukriya '+n+'! Tumhara message mil gaya.'):'Pehle apna naam likho'}
+// nav
+const lk=document.getElementById('lk');
+document.getElementById('mb').onclick=()=>lk.classList.toggle('open');
+lk.onclick=()=>lk.classList.remove('open');
+
+// typing effect
+const roles=['Student','Python Learner','Web Developer','Problem Solver'];
+let ri=0,ci=0,del=false;const ty=document.getElementById('typed');
+(function type(){
+  const w=roles[ri];
+  ty.textContent=w.slice(0,ci);
+  if(!del&&ci<w.length)ci++;
+  else if(!del){del=true;return setTimeout(type,1200);}
+  else if(ci>0)ci--;
+  else{del=false;ri=(ri+1)%roles.length;}
+  setTimeout(type,del?45:95);
+})();
+
+// scroll reveal + counters
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  e.target.classList.add('show');
+  e.target.querySelectorAll('[data-n]').forEach(c=>{
+    const t=+c.dataset.n;let n=0;
+    const id=setInterval(()=>{n+=Math.ceil(t/40);if(n>=t){n=t;clearInterval(id);}c.textContent=n+(t>=100?'':'+');},35);
+  });
+  io.unobserve(e.target);
+}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(s=>io.observe(s));
+
+// Python runner
+let py=null;const out=document.getElementById('out');
+document.getElementById('run').onclick=async()=>{
+  const btn=document.getElementById('run');btn.disabled=true;
+  try{
+    if(!py){
+      out.textContent='Loading Python...';
+      await new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js';s.onload=res;s.onerror=rej;document.head.appendChild(s);});
+      py=await loadPyodide();
+    }
+    let buf='';
+    py.setStdout({batched:t=>buf+=t+'\n'});
+    py.setStderr({batched:t=>buf+=t+'\n'});
+    await py.runPythonAsync(document.getElementById('code').value);
+    out.textContent=buf||'(no output)';
+  }catch(e){out.textContent=e.message||String(e);}
+  btn.disabled=false;
+};
+
+// Calculator
+const disp=document.getElementById('disp'),kb=document.getElementById('keys');
+['C','⌫','%','÷','7','8','9','×','4','5','6','-','1','2','3','+','0','.','='].forEach(k=>{
+  const b=document.createElement('button');b.textContent=k;
+  if('÷×-+%'.includes(k))b.className='op';
+  if(k==='=')b.className='eq';
+  b.onclick=()=>press(k);kb.appendChild(b);
+});
+function press(k){
+  let v=disp.value;
+  if(k==='C')return disp.value='0';
+  if(k==='⌫')return disp.value=v.length>1&&v!=='Error'?v.slice(0,-1):'0';
+  if(k==='='){
+    try{
+      const e=v.replace(/×/g,'*').replace(/÷/g,'/');
+      if(!/^[0-9+\-*/.%() ]+$/.test(e))throw 0;
+      const r=Function('"use strict";return ('+e+')')();
+      disp.value=Number.isFinite(r)?String(+r.toFixed(10)):'Error';
+    }catch{disp.value='Error';}
+    return;
+  }
+  if((v==='0'&&!'÷×-+%.'.includes(k))||v==='Error')v='';
+  disp.value=v+k;
+}
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='TEXTAREA')return;
+  if(/^[0-9.+\-%]$/.test(e.key))press(e.key);
+  else if(e.key==='*')press('×');
+  else if(e.key==='/'){e.preventDefault();press('÷');}
+  else if(e.key==='Enter')press('=');
+  else if(e.key==='Backspace')press('⌫');
+});
+
+// Snake
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+const N=17,S=cv.width/N;
+let snake,dir,next,food,score,timer,best=0;
+function reset(){snake=[{x:8,y:8},{x:7,y:8},{x:6,y:8}];dir=next={x:1,y:0};score=0;place();document.getElementById('score').textContent=0;}
+function place(){do{food={x:Math.floor(Math.random()*N),y:Math.floor(Math.random()*N)};}while(snake.some(s=>s.x===food.x&&s.y===food.y));}
+function draw(){
+  ctx.fillStyle='#05081a';ctx.fillRect(0,0,cv.width,cv.height);
+  ctx.fillStyle='rgba(255,255,255,.03)';
+  for(let i=0;i<N;i++)for(let j=0;j<N;j++)if((i+j)%2)ctx.fillRect(i*S,j*S,S,S);
+  ctx.shadowColor='#f472b6';ctx.shadowBlur=14;ctx.fillStyle='#f472b6';
+  ctx.beginPath();ctx.arc(food.x*S+S/2,food.y*S+S/2,S/2-3,0,7);ctx.fill();
+  ctx.shadowColor='#22d3ee';
+  snake.forEach((s,i)=>{ctx.fillStyle=i?'#8b5cf6':'#22d3ee';ctx.beginPath();ctx.roundRect(s.x*S+1,s.y*S+1,S-2,S-2,6);ctx.fill();});
+  ctx.shadowBlur=0;
+}
+function tick(){
+  dir=next;
+  const h={x:snake[0].x+dir.x,y:snake[0].y+dir.y};
+  if(h.x<0||h.y<0||h.x>=N||h.y>=N||snake.some(s=>s.x===h.x&&s.y===h.y)){
+    clearInterval(timer);
+    ctx.fillStyle='rgba(0,0,0,.65)';ctx.fillRect(0,0,cv.width,cv.height);
+    ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font='bold 30px Space Grotesk,sans-serif';
+    ctx.fillText('Game Over',cv.width/2,cv.height/2-6);
+    ctx.font='16px Space Grotesk,sans-serif';ctx.fillText('Score: '+score,cv.width/2,cv.height/2+24);
+    return;
+  }
+  snake.unshift(h);
+  if(h.x===food.x&&h.y===food.y){
+    score++;document.getElementById('score').textContent=score;
+    if(score>best){best=score;document.getElementById('best').textContent=best;}
+    place();
+  }else snake.pop();
+  draw();
+}
+function go(d){
+  const m={U:{x:0,y:-1},D:{x:0,y:1},L:{x:-1,y:0},R:{x:1,y:0}}[d];
+  if(m.x!==-dir.x||m.y!==-dir.y)next=m;
+}
+document.getElementById('start').onclick=()=>{clearInterval(timer);reset();draw();timer=setInterval(tick,120);};
+document.querySelectorAll('.pad button').forEach(b=>b.onclick=()=>go(b.dataset.d));
+document.addEventListener('keydown',e=>{
+  const m={ArrowUp:'U',ArrowDown:'D',ArrowLeft:'L',ArrowRight:'R'}[e.key];
+  if(m&&e.target.tagName!=='TEXTAREA'){e.preventDefault();go(m);}
+});
+reset();draw();
 </script>
 </body>
 </html>
